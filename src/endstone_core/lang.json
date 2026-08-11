@@ -1,0 +1,31 @@
+{
+    "prefix": "&6Core &8> &r",
+    "messages": {
+        "error.no_permission": "&cYou do not have permission to use that command.",
+        "error.players_only": "&cOnly players can use that command.",
+        "error.player_missing": "&cPlayer not found.",
+        "error.invalid_amount": "&cInvalid player or amount.",
+        "error.teleport_failed": "&cTeleport failed.",
+        "error.kit_missing": "&cThat kit does not exist.",
+        "error.home_missing": "&cThat home does not exist.",
+        "error.warp_missing": "&cThat warp does not exist.",
+        "error.inventory_full": "&cYour inventory is full.",
+        "error.not_enough_money": "&cYou do not have enough money.",
+        "admin.reload": "&aConfiguration, language, and data reloaded.",
+        "economy.balance": "&7Balance of &f{name}&7: &a{balance}",
+        "economy.paid": "&aPaid &f{name} {amount}&a.",
+        "economy.received": "&aYou received &f{amount}&a from &f{name}&a.",
+        "kit.saved": "&aSaved kit &f{kit}&a with &f{count}&a item stacks.",
+        "kit.delivered": "&aKit &f{kit}&a delivered to &f{name}&a.",
+        "home.set": "&aHome &f{name}&a set.",
+        "warp.set": "&aWarp &f{name}&a set.",
+        "spawn.set": "&aServer spawn set.",
+        "rtp.failed": "&cCould not find a safe RTP location.",
+        "rtp.delay": "&eYou will be teleported in &f{seconds}&e seconds. Do not move.",
+        "rtp.pending": "&cYou already have a pending RTP teleport.",
+        "rtp.cancelled": "&cRTP cancelled because you moved.",
+        "rtp.success": "&aTeleported &f{name}&a to &f{x}, {y}, {z}&a.",
+        "shop.purchased": "&aPurchased &f{item}&a for &f{price}&a.",
+        "shop.sold": "&aSold &f{amount}x {item}&a for &f{price}&a."
+    }
+}

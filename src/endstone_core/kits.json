@@ -1,0 +1,13 @@
+{
+    "kits": {
+        "starter": {
+            "display_name": "&aStarter Kit",
+            "cooldown_seconds": 86400,
+            "items": [
+                {"type": "minecraft:stone_sword", "amount": 1},
+                {"type": "minecraft:stone_pickaxe", "amount": 1},
+                {"type": "minecraft:bread", "amount": 16}
+            ]
+        }
+    }
+}

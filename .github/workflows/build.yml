@@ -1,0 +1,117 @@
+name: Build EndstoneCore
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: endstone-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install build tools
+        run: python -m pip install --upgrade build "endstone>=0.11,<0.12"
+
+      - name: Generate push version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z0-9.]+)?$ ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="1.0.${GITHUB_RUN_NUMBER}+g${GITHUB_SHA:0:7}"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "PACKAGE_VERSION=${VERSION}" >> "${GITHUB_ENV}"
+
+      - name: Apply package version
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path("pyproject.toml")
+          content = path.read_text(encoding="utf-8")
+          content, count = re.subn(r'(?m)^version = "[^"]+"$', f'version = "{os.environ["PACKAGE_VERSION"]}"', content, count=1)
+          if count != 1:
+              raise SystemExit("Could not update project version")
+          path.write_text(content, encoding="utf-8")
+          PY
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build wheel
+        run: python -m build --wheel
+
+      - name: Verify wheel
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import zipfile
+          from pathlib import Path
+
+          wheels = list(Path("dist").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected one wheel, found {len(wheels)}")
+          with zipfile.ZipFile(wheels[0]) as wheel:
+              names = set(wheel.namelist())
+          required = {
+              "endstone_core/plugin.py",
+              "endstone_core/constants.py",
+              "endstone_core/config.json",
+              "endstone_core/lang.json",
+              "endstone_core/kits.json",
+              "endstone_core/menus.json",
+              "endstone_core/shops.json",
+              "endstone_core/commands/core_command.py",
+              "endstone_core/listeners/core_listener.py",
+              "endstone_core/managers/core_manager.py",
+              "endstone_core/storage/json_storage.py",
+          }
+          missing = required - names
+          if missing:
+              raise SystemExit(f"Wheel is missing: {sorted(missing)}")
+          if os.environ["PACKAGE_VERSION"].replace("-", "_") not in wheels[0].name:
+              raise SystemExit(f"Wheel filename does not contain {os.environ['PACKAGE_VERSION']}")
+          print(wheels[0])
+          PY
+
+      - name: Upload wheel
+        uses: actions/upload-artifact@v4
+        with:
+          name: endstone-core-${{ steps.version.outputs.version }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create tagged release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: EndstoneCore ${{ steps.version.outputs.version }}
+          generate_release_notes: true
+          files: dist/*.whl

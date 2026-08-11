@@ -1,0 +1,42 @@
+{
+    "settings": {
+        "prefix": "&6Core &8> &r",
+        "starting_balance": 1000.0,
+        "currency_symbol": "$",
+        "max_homes": 5,
+        "teleport_request_seconds": 60,
+        "default_kit_cooldown_seconds": 86400,
+        "random_teleport_min": 500,
+        "random_teleport_max": 5000,
+        "rtp_cooldown_seconds": 300,
+        "rtp_delay_seconds": 5,
+        "rtp_attempts": 20
+    },
+    "chat": {
+        "enabled": true,
+        "format": "&7{DISPLAYNAME} &8» &f{MESSAGE}",
+        "use_nicknames": true,
+        "nickname_prefix": "",
+        "allow_color_codes": false,
+        "color_permission": "endstonecore.chat.color",
+        "permission_formats": []
+    },
+    "text": {
+        "motd": {
+            "enabled": true,
+            "show_on_join": true,
+            "lines": [
+                "&6Welcome to the server.",
+                "&7Use &f/help &7for commands."
+            ]
+        },
+        "rules": [
+            "&61. &7Respect other players.",
+            "&62. &7Do not cheat or exploit."
+        ],
+        "info": [
+            "&6Server Information",
+            "&7Powered by EndstoneCore."
+        ]
+    }
+}

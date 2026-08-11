@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-core"
+version = "1.0.0"
+description = "Dependency-free Endstone core suite with commands, economy, kits, shops, menus, RTP, warps, and homes"
+requires-python = ">=3.10"
+
+[project.entry-points."endstone"]
+core = "endstone_core:EndstoneCorePlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_core"]

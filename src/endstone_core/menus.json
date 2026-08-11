@@ -1,0 +1,19 @@
+{
+    "menus": {
+        "main": {
+            "open_commands": ["servermenu", "mainmenu"],
+            "permission": "",
+            "title": "&6&lServer Menu",
+            "content": "&7Choose an option.\n&7Player: &f%player_name%\n&7Balance: &a%balance%",
+            "buttons": [
+                {"text": "&bKits", "actions": ["kits"]},
+                {"text": "&aShop", "actions": ["shop"]},
+                {"text": "&dWarps", "actions": ["warps"]},
+                {"text": "&eHomes", "actions": ["homes"]},
+                {"text": "&6Random Teleport", "actions": ["rtp"]},
+                {"text": "&2Balance", "actions": ["balance"]},
+                {"text": "&cRules", "actions": ["[player] rules"]}
+            ]
+        }
+    }
+}
